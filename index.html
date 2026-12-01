@@ -903,8 +903,13 @@ html += `
 `;
 
 data
-.filter(x => x.process === process)
+.filter(x =>
+    x.process === process &&
+    x.status !== "Avslutad" &&
+    x.status !== "Klar"
+)
 .forEach(item => {
+
 
 html += `
 <tr>
