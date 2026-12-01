@@ -303,7 +303,6 @@ Laddar...
 <script>
 
 const currentWeek = getWeekNumber();
-alert("VERSION 2");
 document.getElementById("weekNumber").textContent = currentWeek;
 
 const tasks = {
@@ -868,60 +867,6 @@ function loadImprovements(){
 window.open(
 "https://noteone.sharepoint.com/sites/Lager/_layouts/15/download.aspx?UniqueId=699a2dc4df804a08905d0537a6983cfe&e=u0dVlJ"
 );
-
-}
-
-const data =
-await response.json();
-
-let html = "";
-
-["Ankomst","Plock","Pack"].forEach(process => {
-
-html += `
-<h3>${process}</h3>
-<table>
-<tr>
-<th>Prioritet</th>
-<th>Förslag</th>
-<th>Ansvarig</th>
-<th>Status</th>
-<th>Kommentar</th>
-</tr>
-`;
-
-data
-.filter(x => x.process === process)
-.forEach(item => {
-
-html += `
-<tr>
-<td>${item.prioritet}</td>
-<td>${item.forslag}</td>
-<td>${item.ansvarig}</td>
-<td>${item.status}</td>
-<td>${item.kommentar}</td>
-</tr>
-`;
-
-});
-
-html += "</table><br>";
-
-});
-
-container.innerHTML = html;
-
-}
-catch(err){
-
-container.innerHTML =
-"Fel: " + err;
-
-console.error(err);
-
-}
-
 
 }
 renderTable("plockTable",tasks.plock);
