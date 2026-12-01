@@ -299,7 +299,7 @@ Laddar...
 </div>
 
 </div>
-
+<script src="forbattringsforslag.js"></script>
 <script>
 
 const currentWeek = getWeekNumber();
@@ -864,12 +864,7 @@ if(id==="forbattringar"){
 }
 function loadImprovements(){
 
-const data = [
-{"id":"5","datum":"46357","process":"Ankomst","forslag":"Bufferthylla mellan borden","ansvarig":"Magnus","status":"Öppen","kommentar":"Avvaktar flytt","prioritet":"Arbetsmiljö"},
-{"id":"6","datum":"46357","process":"Plock","forslag":"Varför kommer inte batcher ut efter varandra i AS","ansvarig":"Magnus","status":"Pågår","kommentar":"Lagt upp ticket element logic","prioritet":"Säkerhet"},
-{"id":"7","datum":"46357","process":"Plock","forslag":"En testgrupp till uttagslistan, ACIT","ansvarig":"Magnus","status":"Pågår","kommentar":"Meddelat PL","prioritet":"Kostnad"},
-{"id":"8","datum":"46357","process":"Pack","forslag":"Sätta upp tv vid pack","ansvarig":"Magnus","status":"Pågår","kommentar":"Väntar på Torbjörn","prioritet":"Kvalitet"}
-];
+const data = FORBATTRINGAR;
 
 const container =
 document.getElementById(
