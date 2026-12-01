@@ -922,9 +922,12 @@ container.innerHTML = html;
 catch(err){
 
 container.innerHTML =
-"Kunde inte läsa förbättringsförslag";
+"Fel: " + err;
+
+console.error(err);
 
 }
+
 
 }
 renderTable("plockTable",tasks.plock);
