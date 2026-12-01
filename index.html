@@ -217,7 +217,11 @@ ESD/Kablage: Kontrollera städområdet så allt ESD-skydd ser ok ut. Och så det
 <div class="card">
 <button onclick="showPage('historik')">Historik</button>
 </div>
-    
+<div class="card">
+<button onclick="showPage('forbattringar')">
+💡 Förbättringsförslag
+</button>
+</div>
 </div>
 
 </div>
@@ -279,7 +283,21 @@ ESD/Kablage: Kontrollera städområdet så allt ESD-skydd ser ok ut. Och så det
 <div id="historyContainer"></div>
 
 </div>
-    
+
+</div>
+<div id="forbattringar" class="page">
+
+<button class="back"
+onclick="showPage('home')">
+← Tillbaka
+</button>
+
+<h2>💡 Förbättringsförslag</h2>
+
+<div id="forbattringarContainer">
+Laddar...
+</div>
+
 </div>
 
 <script>
@@ -839,9 +857,76 @@ if(id==="historik"){
     renderHistory();
 }
 
+if(id==="forbattringar"){
+    loadImprovements();
+}
+
+
+}
+async function loadImprovements(){
+
+const container =
+document.getElementById(
+"forbattringarContainer"
+);
+
+try {
+
+const response =
+await fetch(
+"https://noteone.sharepoint.com/sites/Lager/_layouts/15/download.aspx?UniqueId=0bad4d10f7a64d05903e4053b079dda6&e=GZAGwG"
+);
+
+const data =
+await response.json();
+
+let html = "";
+
+["Ankomst","Plock","Pack"].forEach(process => {
+
+html += `
+<h3>${process}</h3>
+<table>
+<tr>
+<th>Prioritet</th>
+<th>Förslag</th>
+<th>Ansvarig</th>
+<th>Status</th>
+<th>Kommentar</th>
+</tr>
+`;
+
+data
+.filter(x => x.process === process)
+.forEach(item => {
+
+html += `
+<tr>
+<td>${item.prioritet}</td>
+<td>${item.forslag}</td>
+<td>${item.ansvarig}</td>
+<td>${item.status}</td>
+<td>${item.kommentar}</td>
+</tr>
+`;
+
+});
+
+html += "</table><br>";
+
+});
+
+container.innerHTML = html;
+
+}
+catch(err){
+
+container.innerHTML =
+"Kunde inte läsa förbättringsförslag";
 
 }
 
+}
 renderTable("plockTable",tasks.plock);
 renderTable("packTable",tasks.pack);
 renderTable("ankomstTable",tasks.ankomst);
