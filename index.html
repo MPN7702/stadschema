@@ -873,9 +873,13 @@ document.getElementById(
 try {
 
 const response =
-await fetch(
+async function loadImprovements(){
+
+window.open(
 "https://noteone.sharepoint.com/sites/Lager/_layouts/15/download.aspx?UniqueId=699a2dc4df804a08905d0537a6983cfe&e=u0dVlJ"
 );
+
+}
 
 const data =
 await response.json();
