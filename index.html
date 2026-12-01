@@ -72,10 +72,17 @@ button:hover{
 }
 
 table{
-    width:100%;
-    border-collapse:collapse;
-    background:white;
-    min-width:700px;
+
+ width:100%;
+
+ border-collapse:collapse;
+
+ background:white;
+
+ min-width:700px;
+
+ table-layout:fixed;
+
 }
 
 th{
@@ -879,6 +886,13 @@ html += `
 <h3>${process}</h3>
 
 <table>
+<colgroup>
+<col style="width:15%">
+<col style="width:40%">
+<col style="width:15%">
+<col style="width:10%">
+<col style="width:20%">
+</colgroup>
 <tr>
 <th>Prioritet</th>
 <th>Förslag</th>
